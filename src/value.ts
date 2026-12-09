@@ -99,6 +99,7 @@ export function canonical(value: unknown): string {
 export interface Span { start: number; end: number }
 export const MAX_FRAME = 8000 * 60 * 2;
 export const MAX_CLIP = 8000 * 45;
+export const MAX_TRANSITION_FRAMES = 8000 * 180;
 
 export function span(value: unknown, label: string, high = MAX_FRAME): Span {
   const original = record(value, label);

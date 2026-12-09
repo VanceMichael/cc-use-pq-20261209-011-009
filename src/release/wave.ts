@@ -1,11 +1,16 @@
 import { RATE } from '../capture/pulse.js';
-import { DeskError, MAX_CLIP } from '../value.js';
+import { DeskError, MAX_CLIP, MAX_TRANSITION_FRAMES } from '../value.js';
 
 const HEAD = 44;
 export const MAX_WAVE_BYTES = HEAD + MAX_CLIP * 2;
+export const MAX_TRANSITION_WAVE_BYTES = HEAD + MAX_TRANSITION_FRAMES * 2;
 
 export function toWave(samples: Int16Array): Buffer {
-  if (samples.length < 1 || samples.length > MAX_CLIP) {
+  return toWaveWithin(samples, MAX_CLIP);
+}
+
+export function toWaveWithin(samples: Int16Array, maxFrames: number): Buffer {
+  if (samples.length < 1 || samples.length > maxFrames) {
     throw new DeskError('budget', 'waveform is outside the clip size limit');
   }
   const payload = samples.length * 2;
